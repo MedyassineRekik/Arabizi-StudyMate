@@ -1,0 +1,5 @@
+models:
+  intent_classifier:
+    task: multiclass_classification
+  emotion_classifier:
+    task: multiclass_classification

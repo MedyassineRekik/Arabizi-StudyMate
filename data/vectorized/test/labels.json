@@ -1,0 +1,38 @@
+{
+    "intent": [
+        "study_tips",
+        "study_planning",
+        "exam_stress",
+        "motivation",
+        "study_tips",
+        "motivation",
+        "exam_stress",
+        "study_planning",
+        "study_planning",
+        "study_tips",
+        "exam_stress",
+        "exam_stress",
+        "study_tips",
+        "study_planning",
+        "motivation",
+        "motivation"
+    ],
+    "emotion": [
+        "sad",
+        "neutral",
+        "stressed",
+        "happy",
+        "neutral",
+        "neutral",
+        "sad",
+        "stressed",
+        "stressed",
+        "happy",
+        "stressed",
+        "stressed",
+        "sad",
+        "neutral",
+        "stressed",
+        "stressed"
+    ]
+}

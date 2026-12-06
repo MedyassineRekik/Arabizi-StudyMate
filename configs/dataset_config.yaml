@@ -1,0 +1,22 @@
+dataset:
+  name: arabizi_studymate
+  version: "1.0"
+  language: tunisian_arabizi
+  format: jsonl
+  master_file: data/raw/master_dataset.jsonl
+  pilot_size: 100
+  intents:
+    - study_tips
+    - study_planning
+    - motivation
+    - exam_stress
+  emotions:
+    - neutral
+    - happy
+    - sad
+    - stressed
+  split:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+    group_field: group_id
