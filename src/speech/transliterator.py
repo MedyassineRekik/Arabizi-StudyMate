@@ -1,7 +1,11 @@
-"""Convert noisy Arabic-script ASR text into Tunisian Arabizi using an LLM.
+"""Convert Arabic-script Tunisian text into Tunisian Arabizi.
+
+Primary method: LLM API (Groq / OpenRouter).
+Fallback method: dictionary + letter rules (lower quality, works offline).
 
 Usage (from project root):
-    python -m src.speech.transliterator
+    python -m src.speech.transliterator                 # run the 9-sample experiment
+    python -m src.speech.transliterator "عندي برشة ريفيزيون"   # test one sentence
 """
 import json
 import os
@@ -11,8 +15,6 @@ from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
-
-sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[2]
 WHISPER_REPORT = ROOT / "reports" / "whisper_experiment.json"
@@ -45,14 +47,60 @@ Arabic: ما نجمش نركز
 Arabizi: ma nejmch nrakez"""
 
 
+class TransliterationError(Exception):
+    """Raised when the LLM transliteration cannot be obtained."""
+
+
+# ----------------------------------------------------------------------
+# Fallback: dictionary + letter rules
+# ----------------------------------------------------------------------
+COMMON_WORDS = {
+    "عندي": "3andi", "برشة": "barcha", "برشا": "barcha", "نحب": "n7eb",
+    "نبدأ": "nebda", "نبدا": "nebda", "نقرا": "na9ra", "نقرأ": "na9ra",
+    "كيفاش": "kifech", "بش": "bech", "شنوة": "chnowa", "شنو": "chnowa",
+    "نعمل": "na3mel", "ياسر": "yeser", "يسر": "yeser", "فرحان": "far7an",
+    "خايف": "5ayef", "خايفة": "5ayef", "امتحان": "examen", "غدوة": "ghodwa",
+    "ريفيزيون": "revision", "ريويزيون": "revision", "بلانيك": "planning",
+    "موتيباسيون": "motivation", "ستريسي": "stressé", "طريقة": "tari9a",
+    "نتعلم": "net3alem", "مش": "mech", "منيش": "manich", "عارف": "3aref",
+    "على": "3la", "في": "fi", "و": "w", "ما": "ma", "من": "men",
+}
+
+LETTER_MAP = {
+    "ا": "a", "أ": "a", "إ": "i", "آ": "a", "ء": "", "ئ": "i", "ؤ": "ou",
+    "ب": "b", "ت": "t", "ث": "th", "ج": "j", "ح": "7", "خ": "kh",
+    "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "ش": "ch",
+    "ص": "s", "ض": "d", "ط": "t", "ظ": "dh", "ع": "3", "غ": "gh",
+    "ف": "f", "ق": "9", "ك": "k", "ل": "l", "م": "m", "ن": "n",
+    "ه": "h", "و": "ou", "ي": "i", "ى": "a", "ة": "a",
+}
+DIACRITICS = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+
+
+def rule_based_transliterate(arabic_text: str) -> str:
+    """Offline transliteration: dictionary first, then letter-by-letter."""
+    text = DIACRITICS.sub("", arabic_text or "")
+    text = re.sub(r"[^\w\s]", " ", text)
+    words = []
+    for word in text.split():
+        if word in COMMON_WORDS:
+            words.append(COMMON_WORDS[word])
+        else:
+            words.append("".join(LETTER_MAP.get(char, char) for char in word).lower())
+    return re.sub(r"\s+", " ", " ".join(words)).strip()
+
+
+# ----------------------------------------------------------------------
+# Primary: LLM API
+# ----------------------------------------------------------------------
 def _config() -> tuple[str, str, str]:
     load_dotenv(ROOT / ".env")
     provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
     if provider not in BASE_URLS:
-        raise ValueError(f"LLM_PROVIDER inconnu: {provider}")
+        raise TransliterationError(f"LLM_PROVIDER inconnu: {provider}")
     api_key = os.getenv(KEY_NAMES[provider], "").strip()
     if not api_key:
-        raise ValueError(f"{KEY_NAMES[provider]} est vide dans .env")
+        raise TransliterationError(f"{KEY_NAMES[provider]} est vide dans .env")
     model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b").strip()
     return BASE_URLS[provider], api_key, model
 
@@ -65,7 +113,7 @@ def _clean(answer: str) -> str:
 
 
 def transliterate(arabic_text: str) -> str:
-    """Return the Arabizi version of arabic_text. Raises RuntimeError on API failure."""
+    """LLM transliteration. Raises TransliterationError on any API failure."""
     if not arabic_text or not arabic_text.strip():
         return ""
     base_url, api_key, model = _config()
@@ -86,18 +134,35 @@ def transliterate(arabic_text: str) -> str:
             payload.pop("reasoning_effort")
             response = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=60)
     except requests.RequestException as error:
-        raise RuntimeError(f"Erreur reseau: {error}") from error
+        raise TransliterationError(f"Erreur reseau: {error}") from error
     if response.status_code != 200:
-        raise RuntimeError(f"Erreur API {response.status_code}: {response.text[:200]}")
-    content = response.json()["choices"][0]["message"].get("content") or ""
-    return _clean(content)
+        raise TransliterationError(f"Erreur API {response.status_code}: {response.text[:200]}")
+    try:
+        content = response.json()["choices"][0]["message"].get("content") or ""
+    except (KeyError, IndexError, ValueError) as error:
+        raise TransliterationError(f"Reponse API inattendue: {error}") from error
+    result = _clean(content)
+    if not result:
+        raise TransliterationError("Reponse vide du LLM")
+    return result
 
 
+def transliterate_with_fallback(arabic_text: str) -> tuple[str, str]:
+    """Return (arabizi_text, method) where method is 'llm' or 'rules'."""
+    try:
+        return transliterate(arabic_text), "llm"
+    except TransliterationError:
+        return rule_based_transliterate(arabic_text), "rules"
+
+
+# ----------------------------------------------------------------------
+# Experiment on the recorded samples
+# ----------------------------------------------------------------------
 def _tokens(text: str) -> set[str]:
     return set(re.sub(r"[^\w\s]", " ", text.lower()).split())
 
 
-def main() -> None:
+def run_experiment() -> None:
     if not WHISPER_REPORT.exists():
         print(f"Fichier introuvable: {WHISPER_REPORT}")
         return
@@ -109,7 +174,7 @@ def main() -> None:
         reference = item["reference"]
         try:
             prediction = transliterate(arabic)
-        except RuntimeError as error:
+        except TransliterationError as error:
             print(f"{item['file']}: {error}")
             continue
         ref_tokens = _tokens(reference)
@@ -131,4 +196,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) > 1:
+        sentence = " ".join(sys.argv[1:])
+        print("Arabe  :", sentence)
+        print("Regles :", rule_based_transliterate(sentence))
+        text, method = transliterate_with_fallback(sentence)
+        print(f"Final  : {text}  (methode: {method})")
+    else:
+        run_experiment()
