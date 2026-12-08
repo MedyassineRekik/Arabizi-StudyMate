@@ -1,0 +1,191 @@
+[
+  {
+    "file": "s01.aac",
+    "reference": "chnouwa na3mel bech na9ra bel behy",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "شنو هنعمل بش نقرب البهي",
+        "detected_language": "ar",
+        "seconds": 4.3
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "chnowa na3mel bech na9ra behi?",
+        "detected_language": "ar",
+        "seconds": 4.5
+      },
+      "C_auto_language": {
+        "text": "شنو هنعمل بش نقرب البهي",
+        "detected_language": "ar",
+        "seconds": 7.9
+      }
+    }
+  },
+  {
+    "file": "s02.aac",
+    "reference": "3andi barcha revision w mechni 3aref mnin nebda",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "عندي برشة ريفيزيون ومش نعرف منين نبدأ",
+        "detected_language": "ar",
+        "seconds": 4.5
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "3andi barcha revision w n7eb na3mel planning.",
+        "detected_language": "ar",
+        "seconds": 4.5
+      },
+      "C_auto_language": {
+        "text": "عندي برشة ريفيزيون ومش نعرف منين نبدأ",
+        "detected_language": "ar",
+        "seconds": 8.2
+      }
+    }
+  },
+  {
+    "file": "s03.aac",
+    "reference": "ma3adech andi motivation bech na9ra",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "معادش عندي موتيباسيون بش نقرب",
+        "detected_language": "ar",
+        "seconds": 5.2
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "معاديش عندي موتيباسيون بش نقرب.",
+        "detected_language": "ar",
+        "seconds": 8.7
+      },
+      "C_auto_language": {
+        "text": "معادش عندي موتيباسيون بش نقرب",
+        "detected_language": "ar",
+        "seconds": 12.7
+      }
+    }
+  },
+  {
+    "file": "s04.aac",
+    "reference": "8odwa n3adi examen w khayeb 3al ekher",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "وغدوة نعدي إجزامة وخايف على اللخر",
+        "detected_language": "ar",
+        "seconds": 6.9
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "غدوة نعدي إجزامة وخايف على اللخر.",
+        "detected_language": "ar",
+        "seconds": 7.6
+      },
+      "C_auto_language": {
+        "text": "وغدوة نعدي إجزامة وخايف على اللخر",
+        "detected_language": "ar",
+        "seconds": 12.9
+      }
+    }
+  },
+  {
+    "file": "s05.aac",
+    "reference": "dekhla fi period te3 revision w nheb na3mel planning",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "دخل في بريودم تاريفيجيون ونحب نعمل بلانيك",
+        "detected_language": "ar",
+        "seconds": 7.1
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "دخل في بريود متاع ريفيجيون ونحب نعمل بلانيك.",
+        "detected_language": "ar",
+        "seconds": 8.0
+      },
+      "C_auto_language": {
+        "text": "دخل في بريودم تاريفيجيون ونحب نعمل بلانيك",
+        "detected_language": "ar",
+        "seconds": 12.9
+      }
+    }
+  },
+  {
+    "file": "s06.aac",
+    "reference": "3andi barcha revision w manich 3aref kifech bch nabda",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "عندي برشة ريفيزيون ومنيش عارف كيفاش بش نبدأ",
+        "detected_language": "ar",
+        "seconds": 6.9
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "3andi barcha revision w n7eb na3mel planning.",
+        "detected_language": "ar",
+        "seconds": 6.7
+      },
+      "C_auto_language": {
+        "text": "عندي برشة ريفيزيون ومنيش عارف كيفاش بش نبدأ",
+        "detected_language": "ar",
+        "seconds": 12.5
+      }
+    }
+  },
+  {
+    "file": "s07.aac",
+    "reference": "nheb net3alem tari9a behya kifech bch na9ra",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "نحب نتعلم طريقة بيهية كيفي بش نقرأ",
+        "detected_language": "ar",
+        "seconds": 7.0
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "نحب نتعلم طريقة بهية كيفي بش نقرأ.",
+        "detected_language": "ar",
+        "seconds": 7.3
+      },
+      "C_auto_language": {
+        "text": "نحب نتعلم طريقة بيهية كيفي بش نقرأ",
+        "detected_language": "ar",
+        "seconds": 12.8
+      }
+    }
+  },
+  {
+    "file": "s08.aac",
+    "reference": "ena yeser farhan ilyoum khaterni kamelt il revision",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "انا ياسر فرحان اليوم على خاطر نكمل ترري فيزيو",
+        "detected_language": "ar",
+        "seconds": 7.4
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "انا ياسر فرحان اليوم على خاطر نكمل ترري فيزيو",
+        "detected_language": "ar",
+        "seconds": 8.0
+      },
+      "C_auto_language": {
+        "text": "انا ياسر فرحان اليوم على خاطر نكمل ترري فيزيو",
+        "detected_language": "ar",
+        "seconds": 19.9
+      }
+    }
+  },
+  {
+    "file": "s09.aac",
+    "reference": "ki yeba andi examen nebda yeser stressé",
+    "outputs": {
+      "A_ar_no_prompt": {
+        "text": "كيبدأ عندي اجزامان حس روح يصير اسطرسي",
+        "detected_language": "ar",
+        "seconds": 17.3
+      },
+      "B_ar_arabizi_prompt": {
+        "text": "كيبدا عندي اجزامان حس روح يصير استرسيق.",
+        "detected_language": "ar",
+        "seconds": 18.3
+      },
+      "C_auto_language": {
+        "text": "كيبدأ عندي اجزامان حس روح يصير اسطرسي",
+        "detected_language": "ar",
+        "seconds": 33.0
+      }
+    }
+  }
+]

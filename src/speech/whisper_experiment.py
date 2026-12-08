@@ -1,4 +1,4 @@
-"""Compare 3 Whisper settings on the recorded audio samples.
+﻿"""Compare 3 Whisper settings on the recorded audio samples.
 
 Usage (from project root):
     python -m src.speech.whisper_experiment
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 AUDIO_DIR = ROOT / "data" / "audio_samples"
 REFERENCES = AUDIO_DIR / "references.csv"
 REPORT = ROOT / "reports" / "whisper_experiment.json"
-AUDIO_EXTENSIONS = {".wav", ".mp3", ".m4a", ".ogg", ".flac"}
+AUDIO_EXTENSIONS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"}
 
 ARABIZI_PROMPT = "chnowa na3mel bech na9ra behi? 3andi barcha revision w n7eb na3mel planning."
 

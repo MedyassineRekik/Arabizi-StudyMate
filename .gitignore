@@ -37,3 +37,6 @@ data/audio_samples/*.m4a
 
 # Garder le modele de config
 !.env.example
+
+data/audio_samples/*.aac
+data/audio_samples/*.ogg
