@@ -1,0 +1,74 @@
+[
+  {
+    "file": "s01.aac",
+    "whisper": "شنو هنعمل بش نقرب البهي",
+    "reference": "chnouwa na3mel bech na9ra bel behy",
+    "llm": "shnu n3ml bach nqreb elbahi",
+    "word_recall": 0.0,
+    "exact": false
+  },
+  {
+    "file": "s02.aac",
+    "whisper": "عندي برشة ريفيزيون ومش نعرف منين نبدأ",
+    "reference": "3andi barcha revision w mechni 3aref mnin nebda",
+    "llm": "3andi barsha revision w ma n3ref menin nebda",
+    "word_recall": 0.5,
+    "exact": false
+  },
+  {
+    "file": "s03.aac",
+    "whisper": "معادش عندي موتيباسيون بش نقرب",
+    "reference": "ma3adech andi motivation bech na9ra",
+    "llm": "ma3adesh 3andi motivation bach nqra",
+    "word_recall": 0.2,
+    "exact": false
+  },
+  {
+    "file": "s04.aac",
+    "whisper": "وغدوة نعدي إجزامة وخايف على اللخر",
+    "reference": "8odwa n3adi examen w khayeb 3al ekher",
+    "llm": "w ghodwa n3addi imtihan w 5aif 3la l5er",
+    "word_recall": 0.14,
+    "exact": false
+  },
+  {
+    "file": "s05.aac",
+    "whisper": "دخل في بريودم تاريفيجيون ونحب نعمل بلانيك",
+    "reference": "dekhla fi period te3 revision w nheb na3mel planning",
+    "llm": "dkhal fi program revision w nheb na3mel planik",
+    "word_recall": 0.56,
+    "exact": false
+  },
+  {
+    "file": "s06.aac",
+    "whisper": "عندي برشة ريفيزيون ومنيش عارف كيفاش بش نبدأ",
+    "reference": "3andi barcha revision w manich 3aref kifech bch nabda",
+    "llm": "3andi barsha revision w mnish 3aref kifech bch nebda",
+    "word_recall": 0.67,
+    "exact": false
+  },
+  {
+    "file": "s07.aac",
+    "whisper": "نحب نتعلم طريقة بيهية كيفي بش نقرأ",
+    "reference": "nheb net3alem tari9a behya kifech bch na9ra",
+    "llm": "n7eb net3alem tareqa bihiya kifi bsh n9ra",
+    "word_recall": 0.14,
+    "exact": false
+  },
+  {
+    "file": "s08.aac",
+    "whisper": "انا ياسر فرحان اليوم على خاطر نكمل ترري فيزيو",
+    "reference": "ena yeser farhan ilyoum khaterni kamelt il revision",
+    "llm": "ana yaser farhan elyom 3la khater nkammel trari fizio",
+    "word_recall": 0.12,
+    "exact": false
+  },
+  {
+    "file": "s09.aac",
+    "whisper": "كيبدأ عندي اجزامان حس روح يصير اسطرسي",
+    "reference": "ki yeba andi examen nebda yeser stressé",
+    "llm": "ki ybda 3andi examen 7ess rou7 yseir stress",
+    "word_recall": 0.29,
+    "exact": false
+  }
+]

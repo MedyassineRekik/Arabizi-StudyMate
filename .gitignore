@@ -24,3 +24,19 @@ Thumbs.db
 # Test/cache
 .pytest_cache/
 .coverage
+
+.env
+.venv/
+__pycache__/
+data/audio_samples/*.wav
+data/audio_samples/*.mp3
+data/audio_samples/*.m4a
+
+# Garder le modele de config
+!.env.example
+
+# Garder le modele de config
+!.env.example
+
+data/audio_samples/*.aac
+data/audio_samples/*.ogg
