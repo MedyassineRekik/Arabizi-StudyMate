@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -9,9 +8,18 @@ venv/
 .venv/
 env/
 
+# Python virtual environments
+NLP/
+venv/
+.venv/
+env/
+
+data/vector_store/
+
 # Secrets
 .env
 .env.*
+.env.example
 
 # IDE
 .vscode/
@@ -25,18 +33,9 @@ Thumbs.db
 .pytest_cache/
 .coverage
 
-.env
-.venv/
-__pycache__/
+# Audio samples
 data/audio_samples/*.wav
 data/audio_samples/*.mp3
 data/audio_samples/*.m4a
-
-# Garder le modele de config
-!.env.example
-
-# Garder le modele de config
-!.env.example
-
 data/audio_samples/*.aac
 data/audio_samples/*.ogg
