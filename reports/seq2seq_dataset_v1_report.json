@@ -1,0 +1,29 @@
+{
+  "messages": 299,
+  "examples": 584,
+  "top_k": 2,
+  "rejected": {
+    "no_context": 2
+  },
+  "messages_without_context": [
+    "MSG_0004",
+    "MSG_0070"
+  ],
+  "by_intent": {
+    "study_tips": 127,
+    "study_planning": 145,
+    "motivation": 150,
+    "exam_stress": 162
+  },
+  "by_emotion": {
+    "neutral": 152,
+    "happy": 107,
+    "sad": 127,
+    "stressed": 198
+  },
+  "unique_targets": 388,
+  "unique_docs_used": 66,
+  "unique_groups": 296,
+  "avg_target_words": 27.0,
+  "avg_retrieval_distance": 0.3845
+}

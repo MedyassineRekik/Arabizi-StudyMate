@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "total_examples": 584,
+  "total_groups": 296,
+  "splits": {
+    "train": {
+      "examples": 471,
+      "groups": 238,
+      "by_intent": {
+        "study_tips": 104,
+        "study_planning": 115,
+        "motivation": 122,
+        "exam_stress": 130
+      },
+      "by_emotion": {
+        "neutral": 122,
+        "happy": 80,
+        "sad": 109,
+        "stressed": 160
+      },
+      "targets_also_in_train": null
+    },
+    "validation": {
+      "examples": 57,
+      "groups": 29,
+      "by_intent": {
+        "study_tips": 12,
+        "study_planning": 15,
+        "motivation": 14,
+        "exam_stress": 16
+      },
+      "by_emotion": {
+        "happy": 12,
+        "stressed": 24,
+        "sad": 14,
+        "neutral": 7
+      },
+      "targets_also_in_train": 27
+    },
+    "test": {
+      "examples": 56,
+      "groups": 29,
+      "by_intent": {
+        "study_tips": 11,
+        "study_planning": 15,
+        "motivation": 14,
+        "exam_stress": 16
+      },
+      "by_emotion": {
+        "neutral": 23,
+        "happy": 15,
+        "stressed": 14,
+        "sad": 4
+      },
+      "targets_also_in_train": 29
+    }
+  },
+  "leaked_messages": [],
+  "leaked_groups": []
+}
